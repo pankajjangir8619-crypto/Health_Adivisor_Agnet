@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<div class="page narrow"><h1>Health Profile</h1><form method="post">
+{% for k,l in [('name','Name'),('age','Age'),('weight','Weight (kg)'),('height','Height'),('condition','Health Condition'),('goal','Health Goal'),('diet','Diet Preference'),('allergies','Allergies')] %}
+<label>{{l}}<input name="{{k}}" value="{{profile.get(k,'')}}"></label>{% endfor %}
+<button class="btn">Save Profile</button></form></div>{% endblock %}

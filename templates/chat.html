@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}
+<div class="page"><h1>Health Advisory Chat</h1><p>Ask about health, nutrition, lifestyle or preventive care.</p>
+<div id="chat" class="chat"><div class="bot">🤖 Welcome! Ask me a health or nutrition question.</div></div>
+<div class="input"><input id="msg" placeholder="Example: I have high blood pressure. What foods should I prefer?">
+<button onclick="send()">➤</button></div></div>
+<script>
+async function send(){let i=document.getElementById('msg'),t=i.value.trim();if(!t)return;
+let c=document.getElementById('chat');c.innerHTML+=`<div class="user">${t}</div>`;i.value='';
+let r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:t})});
+let d=await r.json();c.innerHTML+=`<div class="bot">${(d.answer||d.error).replaceAll('\n','<br>')}</div>`;c.scrollTop=c.scrollHeight}
+</script>{% endblock %}

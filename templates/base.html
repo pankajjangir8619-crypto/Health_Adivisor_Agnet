@@ -1,0 +1,10 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HealthAdvisor AI</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head>
+<body>
+<nav><b>♡ HealthAdvisor AI</b><div>
+<a href="/">Home</a><a href="/chat">Chat</a><a href="/dashboard">Dashboard</a>
+<a href="/profile">Health Profile</a><a href="/plan">Health Plan</a></div></nav>
+{% block content %}{% endblock %}
+<footer>General health & nutrition guidance only — not a substitute for professional medical advice.</footer>
+</body></html>

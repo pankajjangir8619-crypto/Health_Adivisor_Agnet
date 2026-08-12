@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}
+<div class="page"><h1>Health Dashboard</h1>
+<div class="cards"><div><b>Profile</b><p>{{profile.name}} · {{profile.age}} years · {{profile.weight}} kg</p></div>
+<div><b>Condition</b><p>{{profile.condition or 'Not specified'}}</p></div><div><b>Goal</b><p>{{profile.goal or 'Not specified'}}</p></div></div>
+<h2>Meal Log</h2><table><tr><th>Meal</th><th>Calories</th><th>Protein</th><th>Carbs</th><th>Fat</th><th>Date</th></tr>
+{% for m in meals %}<tr>{% for x in m %}<td>{{x}}</td>{% endfor %}</tr>{% else %}<tr><td colspan="6">No meals logged yet.</td></tr>{% endfor %}</table></div>{% endblock %}
